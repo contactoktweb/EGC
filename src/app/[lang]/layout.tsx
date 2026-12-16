@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AssistantWidget } from "@/components/AssistantWidget";
+import { GoogleTag } from "@/components/GoogleTag";
 import { hasLocale, htmlLang, locales } from "@/lib/i18n";
 import { businessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -76,6 +77,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         )}
         <JsonLd data={businessJsonLd(content, lang)} />
         <JsonLd data={websiteJsonLd(content, lang)} />
+        {/* Etiqueta de Google Ads (gtag.js) en todas las páginas. */}
+        <GoogleTag />
       </body>
     </html>
   );
