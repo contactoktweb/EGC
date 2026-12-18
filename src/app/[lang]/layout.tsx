@@ -53,6 +53,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={htmlLang[lang]} className={archivo.variable} suppressHydrationWarning>
+      <head>
+        {/* Etiqueta de Google (GTM-TF47PN33) en todas las páginas, justo después de <head>. */}
+        <GoogleTag />
+      </head>
       <body className="flex min-h-dvh flex-col">
         {/* Marca <html data-js> antes del primer pintado: activa las animaciones de scroll sin parpadeo. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.setAttribute("data-js","")` }} />
@@ -77,8 +81,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         )}
         <JsonLd data={businessJsonLd(content, lang)} />
         <JsonLd data={websiteJsonLd(content, lang)} />
-        {/* Etiqueta de Google Ads (gtag.js) en todas las páginas. */}
-        <GoogleTag />
       </body>
     </html>
   );
